@@ -1,6 +1,6 @@
 # Hướng Dẫn Thiết Lập Google Antigravity Chuẩn Trên Máy Windows Mới
 
-Quy trình áp dụng cấu trúc tối ưu (`ripgrep` + `agy-fast` bản đã kiểm chứng `v0.3.1` tắt tự cập nhật ngầm) sang máy Windows mới trong ~2 phút mà không để lại thư mục clone thừa.
+Quy trình áp dụng cấu trúc tối ưu (`ripgrep` + `agy-fast` bản đã kiểm chứng `v0.3.4` tắt tự cập nhật ngầm) sang máy Windows mới trong ~2 phút mà không để lại thư mục clone thừa.
 
 ---
 
@@ -10,7 +10,7 @@ Quy trình áp dụng cấu trúc tối ưu (`ripgrep` + `agy-fast` bản đã k
 
 ---
 
-## Cách 1: Cài trực tiếp bản đã kiểm chứng `v0.3.1` (Khuyên dùng — không cần mang file `.zip`)
+## Cách 1: Cài trực tiếp bản đã kiểm chứng `v0.3.4` (Khuyên dùng — không cần mang file `.zip`)
 
 Mở **PowerShell** và chạy lần lượt 2 bước:
 
@@ -20,9 +20,9 @@ winget install --id BurntSushi.ripgrep.MSVC --accept-package-agreements --accept
 ```
 *(Nếu `rg` vừa mới cài, mở lại cửa sổ PowerShell mới để nhận biến môi trường `PATH`.)*
 
-### Bước 2: Cài đúng tag `v0.3.1` của `agy-fast` + khóa `auto-update = notify`
+### Bước 2: Cài đúng tag `v0.3.4` của `agy-fast` + khóa `auto-update = notify`
 ```powershell
-git clone --branch v0.3.1 --depth 1 https://github.com/INK-Q/agy-fast.git "$env:TEMP\agy-fast"
+git clone --branch v0.3.4 --depth 1 https://github.com/INK-Q/agy-fast.git "$env:TEMP\agy-fast"
 node "$env:TEMP\agy-fast\scripts\install.mjs" install --auto-update notify
 Remove-Item -Recurse -Force "$env:TEMP\agy-fast"
 ```
