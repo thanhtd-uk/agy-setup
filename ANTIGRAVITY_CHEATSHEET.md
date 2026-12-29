@@ -13,7 +13,7 @@ Tài liệu tra cứu nhanh để giữ lâu dài cho mọi dự án: cách ch�
 | **`Gemini 4 Carbon`**<br>*(`Low` / `Medium` / `High`)* | Frontier chủ lực song hành cùng `Neon`, phong cách trực diện, đầm và chắc tay khi code/debug kỹ thuật dài hơi. | Code backend, hệ thống, bảo mật, refactor phức tạp nhiều bước (hoặc chọn làm Planner trong `Orchestrator`). |
 | **`Gemini 4 Hydrogen`**<br>*(`Low` / `Medium` / `High` / `Extra`)* | Nhanh nhất, nhẹ quota nhất dòng Gemini 4. | Việc rõ ràng không cần lập kế hoạch riêng: viết script nhanh, tạo boilerplate, nâng cấp package, sửa UI nhỏ, viết unit test cho hàm đã rõ. |
 
-> **Lưu ý lịch chuyển giao:** Nhóm gắn nhãn `Leaving Soon` / `Notice` (`Gemini 4 Argon`, `Gemini 3.8 Flash`, `Claude 4.6`, `GPT-OSS 120B`) ngừng phục vụ vào **30/11/2026**. Cứ xoay quanh bộ tứ **`Orchestrator` · `Neon` · `Carbon` · `Hydrogen`** làm trục chính.
+> **Lưu ý lịch chuyển giao:** Nhóm từng gắn nhãn `Leaving Soon` / `Notice` (`Gemini 4 Argon`, `Gemini 3.8 Flash`, `Claude 4.6`, `GPT-OSS 120B`) đã ngừng phục vụ từ **30/11/2026**. Cứ xoay quanh bộ tứ **`Orchestrator` · `Neon` · `Carbon` · `Hydrogen`** làm trục chính.
 
 ---
 

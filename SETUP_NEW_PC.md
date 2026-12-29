@@ -1,6 +1,6 @@
 # Hướng Dẫn Thiết Lập Google Antigravity Chuẩn Trên Máy Windows Mới
 
-Quy trình áp dụng cấu trúc tối ưu (`ripgrep` + `agy-fast` bản đã kiểm chứng `v0.3.4` tắt tự cập nhật ngầm) sang máy Windows mới trong ~2 phút mà không để lại thư mục clone thừa.
+Quy trình áp dụng cấu trúc tối ưu (`ripgrep` + `agy-fast` bản đã kiểm chứng `v0.4.1` tắt tự cập nhật ngầm) sang máy Windows mới trong ~2 phút mà không để lại thư mục clone thừa.
 
 ---
 
@@ -10,7 +10,7 @@ Quy trình áp dụng cấu trúc tối ưu (`ripgrep` + `agy-fast` bản đã k
 
 ---
 
-## Cách 1: Cài trực tiếp bản đã kiểm chứng `v0.3.4` (Khuyên dùng — không cần mang file `.zip`)
+## Cách 1: Cài trực tiếp bản đã kiểm chứng `v0.4.1` (Khuyên dùng — không cần mang file `.zip`)
 
 Mở **PowerShell** và chạy lần lượt 2 bước:
 
@@ -20,9 +20,9 @@ winget install --id BurntSushi.ripgrep.MSVC --accept-package-agreements --accept
 ```
 *(Nếu `rg` vừa mới cài, mở lại cửa sổ PowerShell mới để nhận biến môi trường `PATH`.)*
 
-### Bước 2: Cài đúng tag `v0.3.4` của `agy-fast` + khóa `auto-update = notify`
+### Bước 2: Cài đúng tag `v0.4.1` của `agy-fast` + khóa `auto-update = notify`
 ```powershell
-git clone --branch v0.3.4 --depth 1 https://github.com/INK-Q/agy-fast.git "$env:TEMP\agy-fast"
+git clone --branch v0.4.1 --depth 1 https://github.com/INK-Q/agy-fast.git "$env:TEMP\agy-fast"
 node "$env:TEMP\agy-fast\scripts\install.mjs" install --auto-update notify
 Remove-Item -Recurse -Force "$env:TEMP\agy-fast"
 ```
@@ -58,6 +58,23 @@ Chép đúng **2 mục** từ máy cũ sang cùng vị trí trên máy mới:
 4. Khi mở **New Conversation** đầu tiên trên dự án thật:
    - Chọn mặc định **`Orchestrator`** (`Gemini 4 Neon Medium` hoặc `Gemini 4 Carbon Medium`).
    - Ngay lần đầu agent gọi tool `mcp_agy-fast_fast_*`, bấm **Always Allow** 1 lần để các lượt sau chạy tự động không bị ngắt nhịp.
+
+---
+
+### Tùy chọn hữu ích từ `v0.4.1` (dùng khi cần tinh chỉnh)
+- **`--swarm-rules` (mặc định `on`, Beta):** `SessionStart` tự chèn khối rule CLI gọn (~926 B) vào `<workspace>/GEMINI.md` và tự thêm `/GEMINI.md` vào `.git/info/exclude` để `git status` sạch (bỏ qua nếu file đã được Git track). Không muốn tự tạo `GEMINI.md` thì tắt bằng:
+  ```powershell
+  node "$env:USERPROFILE\.gemini\config\plugins\agy-fast\scripts\install.mjs" config --swarm-rules off
+  ```
+- **Giảm dung lượng rules nền (`~8.3 KB` → `~2.5 KB`):**
+  ```powershell
+  node "$env:USERPROFILE\.gemini\config\plugins\agy-fast\scripts\install.mjs" config --rules-profile compact
+  ```
+- **Giữ mọi thao tác sửa file trên native `edit_file`/`write_file`** *(để drawer **Review Changes** của Desktop 2.0 hiển thị đầy đủ, vẫn giữ search/outline/slice/run_checks; được lưu bền qua các lần `update`)*:
+  ```powershell
+  node "$env:USERPROFILE\.gemini\config\plugins\agy-fast\scripts\install.mjs" config --tools batch_search,quick_outline,read_slices,run_checks
+  ```
+- **Tạo shim ngắn `agy-fast-mcp` trên `PATH` cho `/swarm` worker:** thêm cờ `--bin-shim` khi chạy `install`.
 
 ---
 
